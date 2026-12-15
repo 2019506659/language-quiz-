@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>一般过去时与一般现在时｜自主练习</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      background: #f4f7fc;
+      color: #243047;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .header {
+      padding: 25px 22px;
+      background: linear-gradient(135deg, #496fbd, #668bd0);
+      border-radius: 18px;
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+      background: rgba(255,255,255,.2);
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.4;
+    }
+
+    .header p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #edf3ff;
+    }
+
+    .goal {
+      background: white;
+      border-radius: 14px;
+      padding: 17px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(35, 60, 100, .05);
+    }
+
+    .goal h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #4267aa;
+    }
+
+    .goal p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .example {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #f2f6fd;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .progress-card {
+      background: white;
+      padding: 15px 18px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e8edf5;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #527bc5;
+      border-radius: 10px;
+      transition: width .2s;
+    }
+
+    .question {
+      background: white;
+      border-radius: 15px;
+      padding: 19px 17px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 10px rgba(35, 60, 100, .05);
+      scroll-margin-top: 15px;
+    }
+
+    .question-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .question-number {
+      font-size: 13px;
+      color: #5278b9;
+      font-weight: 700;
+    }
+
+    .question-type {
+      font-size: 11px;
+      color: #7c8799;
+      background: #f1f4f9;
+      padding: 3px 9px;
+      border-radius: 12px;
+    }
+
+    .question-text {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 7px;
+      color: #26364f;
+    }
+
+    .question-hint {
+      font-size: 13px;
+      color: #7d8797;
+      margin: 0 0 15px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 12px 13px;
+      border: 1.5px solid #e2e8f1;
+      border-radius: 10px;
+      background: white;
+      text-align: left;
+      font-size: 14px;
+      color: #35445c;
+      cursor: pointer;
+      transition: .15s;
+    }
+
+    .option:active {
+      transform: scale(.99);
+    }
+
+    .option.selected {
+      border-color: #527bc5;
+      background: #f0f5ff;
+      color: #315da5;
+    }
+
+    .option:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: #edf1f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .option.selected .option-letter {
+      background: #527bc5;
+      color: white;
+    }
+
+    .option.correct {
+      border-color: #32a477;
+      background: #eef9f4;
+      color: #18744e;
+    }
+
+    .option.correct .option-letter {
+      background: #32a477;
+      color: white;
+    }
+
+    .option.wrong {
+      border-color: #dc7777;
+      background: #fff3f2;
+      color: #b84b4b;
+    }
+
+    .option.wrong .option-letter {
+      background: #dc7777;
+      color: white;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.good {
+      background: #eef9f4;
+      border-left: 3px solid #32a477;
+    }
+
+    .feedback.bad {
+      background: #fff3f2;
+      border-left: 3px solid #dc7777;
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .feedback p {
+      margin: 5px 0;
+    }
+
+    .feedback .reason {
+      color: #58677c;
+    }
+
+    .action-area {
+      margin-top: 20px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      color: white;
+      background: #527bc5;
+      box-shadow: 0 4px 10px rgba(82,123,197,.18);
+    }
+
+    .btn-primary:disabled {
+      background: #a9b9d4;
+      cursor: default;
+    }
+
+    .btn-secondary {
+      color: #4267aa;
+      background: #eaf0fb;
+    }
+
+    .btn-outline {
+      color: #526176;
+      background: white;
+      border: 1px solid #dce3ed;
+    }
+
+    .result {
+      display: none;
+      background: white;
+      padding: 22px 18px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 12px rgba(35,60,100,.06);
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result h2 {
+      font-size: 19px;
+      margin: 0 0 12px;
+    }
+
+    .score {
+      font-size: 38px;
+      font-weight: 750;
+      color: #426db8;
+      margin: 5px 0;
+    }
+
+    .score-desc {
+      font-size: 13px;
+      color: #7b8798;
+    }
+
+    .result-message {
+      margin-top: 13px;
+      padding: 10px;
+      background: #f3f6fb;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .notice {
+      display: none;
+      padding: 11px 13px;
+      margin-bottom: 15px;
+      background: #fff6e8;
+      color: #98641d;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .notice.show {
+      display: block;
+    }
+
+    .footer {
+      text-align: center;
+      color: #9aa4b3;
+      font-size: 12px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 380px) {
+      h1 {
+        font-size: 21px;
+      }
+
+      .question-text {
+        font-size: 15px;
+      }
+
+      .option {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header class="header">
+      <span class="tag">英语基础语法 · 自主练习</span>
+      <h1>一般过去时 vs. 一般现在时</h1>
+      <p>Daily Habits & Yesterday's Actions</p>
+      <p>通过 5 道小题，检验你是否掌握了这两个时态的区别。</p>
+    </header>
+
+    <section class="goal">
+      <h2>🎯 学习目标</h2>
+      <p>能够根据时间和语境，区分日常习惯与昨天发生的动作，并正确使用一般现在时和一般过去时。</p>
+      <div class="example">
+        <div><strong>Daily habit（日常习惯）</strong></div>
+        I drink milk every morning.
+        <div style="color:#7c8799;">我每天早上喝牛奶。</div>
+        <div style="margin-top:9px;"><strong>Yesterday's action（昨天发生的动作）</strong></div>
+        I drank milk yesterday.
+        <div style="color:#7c8799;">我昨天喝了牛奶。</div>
+      </div>
+    </section>
+
+    <section class="progress-card">
+      <div class="progress-top">
+        <strong>答题进度</strong>
+        <span id="progressText">已完成 0 / 5 题</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="alert"></div>
+
+    <section id="quizArea">
+
+      <div class="question" id="q1">
+        <div class="question-top">
+          <span class="question-number">QUESTION 01</span>
+          <span class="question-type">理解检查</span>
+        </div>
+        <p class="question-text">1. Emma usually ___ her homework after dinner.</p>
+        <p class="question-hint">Choose the correct verb.</p>
+        <div class="options" data-question="0">
+          <button class="option" type="button" data-index="0">
+            <span class="option-letter">A</span>
+            <span>finished</span>
+          </button>
+          <button class="option" type="button" data-index="1">
+            <span class="option-letter">B</span>
+            <span>finishes</span>
+          </button>
+          <button class="option" type="button" data-index="2">
+            <span class="option-letter">C</span>
+            <span>finish</span>
+          </button>
+          <button class="option" type="button" data-index="3">
+            <span class="option-letter">D</span>
+            <span>is finishing</span>
+          </button>
+        </div>
+        <div class="feedback" id="feedback0"></div>
+      </div>
+
+      <div class="question" id="q2">
+        <div class="question-top">
+          <span class="question-number">QUESTION 02</span>
+          <span class="question-type">理解检查</span>
+        </div>
+        <p class="question-text">2. Yesterday, Jack ___ his grandmother in the hospital.</p>
+        <p class="question-hint">Choose the correct verb.</p>
+        <div class="options" data-question="1">
+          <button class="option" type="button" data-index="0">
+            <span class="option-letter">A</span>
+            <span>visits</span>
+          </button>
+          <button class="option" type="button" data-index="1">
+            <span class="option-letter">B</span>
+            <span>visit</span>
+          </button>
+          <button class="option" type="button" data-index="2">
+            <span class="option-letter">C</span>
+            <span>visited</span>
+          </button>
+          <button class="option" type="button" data-index="3">
+            <span class="option-letter">D</span>
+            <span>is visiting</span>
+          </button>
+        </div>
+        <div class="feedback" id="feedback1"></div>
+      </div>
+
+      <div class="question" id="q3">
+        <div class="question-top">
+          <span class="question-number">QUESTION 03</span>
+          <span class="question-type">日常情境辨析</span>
+        </div>
+        <p class="question-text">3. Tom has a busy morning routine. He ___ coffee before work every weekday.</p>
+        <p class="question-hint">Which sentence correctly describes his daily habit?</p>
+        <div class="options" data-question="2">
+          <button class="option" type="button" data-index="0">
+            <span class="option-letter">A</span>
+            <span>drank</span>
+          </button>
+          <button class="option" type="button" data-index="1">
+            <span class="option-letter">B</span>
+            <span>drink</span>
+          </button>
+          <button class="option" type="button" data-index="2">
+            <span class="option-letter">C</span>
+            <span>is drinking</span>
+          </button>
+          <button class="option" type="button" data-index="3">
+            <span class="option-letter">D</span>
+            <span>drinks</span>
+          </button>
+        </div>
+        <div class="feedback" id="feedback2"></div>
+      </div>
+
+      <div class="question" id="q4">
+        <div class="question-top">
+          <span class="question-number">QUESTION 04</span>
+          <span class="question-type">日常情境辨析</span>
+        </div>
+        <p class="question-text">4. Yesterday was Saturday. Lucy stayed at home because it rained all day. She ___ a book in the afternoon.</p>
+        <p class="question-hint">Choose the verb that matches the story.</p>
+        <div class="options" data-question="3">
+          <button class="option" type="button" data-index="0">
+            <span class="option-letter">A</span>
+            <span>read</span>
+          </button>
+          <button class="option" type="button" data-index="1">
+            <span class="option-letter">B</span>
+            <span>reads</span>
+          </button>
+          <button class="option" type="button" data-index="2">
+            <span class="option-letter">C</span>
+            <span>is reading</span>
+          </button>
+          <button class="option" type="button" data-index="3">
+            <span class="option-letter">D</span>
+            <span>reading</span>
+          </button>
+        </div>
+        <div class="feedback" id="feedback3"></div>
+      </div>
+
+      <div class="question" id="q5">
+        <div class="question-top">
+          <span class="question-number">QUESTION 05</span>
+          <span class="question-type">新场景迁移</span>
+        </div>
+        <p class="question-text">5. At this hotel, the front desk ___ at 10 p.m. every night. Yesterday, it ___ at 11 p.m. because a tour group arrived late.</p>
+        <p class="question-hint">Choose the correct pair of verbs.</p>
+        <div class="options" data-question="4">
+          <button class="option" type="button" data-index="0">
+            <span class="option-letter">A</span>
+            <span>closed / closes</span>
+          </button>
+          <button class="option" type="button" data-index="1">
+            <span class="option-letter">B</span>
+            <span>closes / closed</span>
+          </button>
+          <button class="option" type="button" data-index="2">
+            <span class="option-letter">C</span>
+            <span>close / closed</span>
+          </button>
+          <button class="option" type="button" data-index="3">
+            <span class="option-letter">D</span>
+            <span>closes / closes</span>
+          </button>
+        </div>
+        <div class="feedback" id="feedback4"></div>
+      </div>
+
+      <div class="action-area">
+        <button class="btn btn-primary" id="submitBtn" type="button">
+          提交答案
+        </button>
+      </div>
+
+    </section>
+
+    <section class="result" id="result">
+      <h2>🎉 练习完成！</h2>
+      <div class="score" id="score">0 / 5</div>
+      <div class="score-desc">本轮得分 · 每题 1 分</div>
+      <div class="result-message" id="resultMessage"></div>
+    </section>
+
+    <section class="action-area hidden" id="restartArea">
+      <button class="btn btn-secondary hidden" id="wrongBtn" type="button">
+        只练错题
+      </button>
+      <button class="btn btn-primary" id="allBtn" type="button">
+        全部重做
+      </button>
+    </section>
+
+    <div class="footer">
+      Keep practicing. Small steps lead to big progress!
+    </div>
+
+  </main>
+
+  <script>
+    // 正确答案索引：A=0，B=1，C=2，D=3
+    const questions = [
+      {
+        answer: 1,
+        correctText: "B. finishes",
+        explanation: "usually 表示“通常”，说明 Emma 的日常习惯，因此使用一般现在时。主语 Emma 是第三人称单数，动词 finish 需要加 -es。",
+        options: [
+          "A. finished：一般过去时，表示过去发生的动作，与通常的日常习惯不符。",
+          "B. finishes：正确。一般现在时，主语为第三人称单数，finish 变为 finishes。",
+          "C. finish：一般现在时原形，但主语 Emma 是第三人称单数，形式不正确。",
+          "D. is finishing：现在进行时，表示此刻正在进行的动作，不符合日常习惯的语境。"
+        ]
+      },
+      {
+        answer: 2,
+        correctText: "C. visited",
+        explanation: "Yesterday 明确表示“昨天”，动作发生在过去且已经结束，因此使用一般过去时。visit 是规则动词，过去式加 -ed。",
+        options: [
+          "A. visits：一般现在时第三人称单数形式，不符合 yesterday 表示的过去时间。",
+          "B. visit：动词原形，不能直接用于此处的一般过去时肯定句。",
+          "C. visited：正确。visit 的一般过去时形式是 visited。",
+          "D. is visiting：现在进行时，表示现在正在探望，不符合昨天已经发生的动作。"
+        ]
+      },
+      {
+        answer: 3,
+        correctText: "D. drinks",
+        explanation: "every weekday 表示“每个工作日”，说明 Tom 的固定生活习惯，因此使用一般现在时。主语 He 是第三人称单数，drink 变为 drinks。",
+        options: [
+          "A. drank：一般过去时，表示过去某次喝咖啡，不符合固定的日常习惯。",
+          "B. drink：一般现在时原形，但主语 He 是第三人称单数，应使用 drinks。",
+          "C. is drinking：现在进行时，强调此刻正在喝咖啡，不符合 every weekday 表示的习惯。",
+          "D. drinks：正确。一般现在时第三人称单数形式，表示 Tom 每个工作日都会喝咖啡。"
+        ]
+      },
+      {
+        answer: 0,
+        correctText: "A. read",
+        explanation: "Yesterday was Saturday 和 in the afternoon 共同说明 Lucy 看书的动作发生在昨天，已经结束，因此使用一般过去时。read 的过去式拼写仍为 read，但读音不同。",
+        options: [
+          "A. read：正确。read 的过去式拼写与原形相同，表示昨天已经完成的阅读动作。",
+          "B. reads：一般现在时第三人称单数形式，不能表示昨天发生的动作。",
+          "C. is reading：现在进行时，表示此刻正在阅读，不符合昨天的故事背景。",
+          "D. reading：动词 -ing 形式，不能单独充当此处谓语，需要助动词等结构。"
+        ]
+      },
+      {
+        answer: 1,
+        correctText: "B. closes / closed",
+        explanation: "第一空中的 every night 表示酒店前台每天晚上的固定营业规律，因此使用一般现在时 closes。第二空中的 Yesterday 明确表示昨天，且有 arrived late 这一过去事件作为背景，因此使用一般过去时 closed。",
+        options: [
+          "A. closed / closes：两个时态颠倒了。第一空应表达日常规律，第二空应表达昨天发生的特殊情况。",
+          "B. closes / closed：正确。第一空使用一般现在时，第二空使用一般过去时。",
+          "C. close / closed：第二空正确，但第一空的主语 the front desk 是第三人称单数，不能使用动词原形 close。",
+          "D. closes / closes：第一空正确，但第二空描述昨天的动作，不能继续使用一般现在时。"
+        ]
+      }
+    ];
+
+    let answers = Array(questions.length).fill(null);
+    let currentQuestions = [0, 1, 2, 3, 4];
+    let submitted = false;
+    let round = 1;
+
+    const quizArea = document.getElementById("quizArea");
+    const resultArea = document.getElementById("result");
+    const restartArea = document.getElementById("restartArea");
+    const submitBtn = document.getElementById("submitBtn");
+    const wrongBtn = document.getElementById("wrongBtn");
+    const allBtn = document.getElementById("allBtn");
+    const notice = document.getElementById("notice");
+
+    // 选择答案：交卷前允许修改
+    document.querySelectorAll(".options").forEach(group => {
+      group.querySelectorAll(".option").forEach(button => {
+        button.addEventListener("click", () => {
+          if (submitted) return;
+
+          const questionIndex = Number(group.dataset.question);
+          const optionIndex = Number(button.dataset.index);
+
+          answers[questionIndex] = optionIndex;
+
+          group.querySelectorAll(".option").forEach(option => {
+            option.classList.remove("selected");
+          });
+
+          button.classList.add("selected");
+
+          notice.classList.remove("show");
+          updateProgress();
+        });
+      });
+    });
+
+    // 更新答题进度
+    function updateProgress() {
+      const completed = currentQuestions.filter(
+        index => answers[index] !== null
+      ).length;
+
+      const total = currentQuestions.length;
+      const percentage = total === 0 ? 0 : (completed / total) * 100;
+
+      document.getElementById("progressText").textContent =
+        `已完成 ${completed} / ${total} 题`;
+
+      document.getElementById("progressFill").style.width =
+        percentage + "%";
+    }
+
+    // 提交答案
+    submitBtn.addEventListener("click", () => {
+      if (submitted) return;
+
+      const unanswered = currentQuestions.filter(
+        index => answers[index] === null
+      );
+
+      if (unanswered.length > 0) {
+        const questionNumbers = unanswered.map(index => index + 1);
+
+        notice.textContent =
+          `还有题目没有完成：第 ${questionNumbers.join("、")} 题。请完成后再提交。`;
+
+        notice.classList.add("show");
+
+        const firstMissing = document.getElementById(
+          "q" + (unanswered[0] + 1)
+        );
+
+        firstMissing.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+
+        return;
+      }
+
+      submitAnswers();
+    });
+
+    function submitAnswers() {
+      submitted = true;
+
+      let score = 0;
+      const wrongQuestions = [];
+
+      currentQuestions.forEach(index => {
+        const question = questions[index];
+        const selected = answers[index];
+        const isCorrect = selected === question.answer;
+
+        if (isCorrect) {
+          score++;
+        } else {
+          wrongQuestions.push(index);
+        }
+
+        const group = document.querySelector(
+          `.options[data-question="${index}"]`
+        );
+
+        const buttons = group.querySelectorAll(".option");
+
+        buttons.forEach((button, optionIndex) => {
+          button.disabled = true;
+
+          if (optionIndex === question.answer) {
+            button.classList.add("correct");
+          }
+
+          if (optionIndex === selected && !isCorrect) {
+            button.classList.add("wrong");
+          }
+        });
+
+        // 显示逐题解析
+        const feedback = document.getElementById("feedback" + index);
+
+        feedback.className =
+          "feedback show " + (isCorrect ? "good" : "bad");
+
+        let optionDetails = question.options.map(item => {
+          const isAnswer = item.startsWith(
+            String.fromCharCode(65 + question.answer) + "."
+          );
+
+          return `<p class="reason">${isAnswer ? "✓ " : "· "}${item}</p>`;
+        }).join("");
+
+        feedback.innerHTML = `
+          <strong>${isCorrect ? "✓ 回答正确" : "✗ 回答错误"}</strong>
+          <p><strong>你的选择：</strong>${String.fromCharCode(65 + selected)}. ${getOptionText(group, selected)}</p>
+          <p><strong>正确答案：</strong>${question.correctText}</p>
+          <p><strong>解析：</strong>${question.explanation}</p>
+          <div style="margin-top:10px;border-top:1px solid rgba(100,120,140,.18);padding-top:8px;">
+            <strong>选项辨析：</strong>
+            ${optionDetails}
+          </div>
+        `;
+      });
+
+      // 计算本轮分数，分母始终为本轮题数
+      const total = currentQuestions.length;
+
+      document.getElementById("score").textContent =
+        `${score} / ${total}`;
+
+      let message = "";
+
+      if (score === total) {
+        message = "太棒了！全部答对！你已经能够准确区分日常习惯和过去发生的动作。";
+      } else if (score >= Math.ceil(total * 0.6)) {
+        message = "做得不错！再仔细看看错题解析，巩固两个时态的使用规则。";
+      } else {
+        message = "继续加油！记住：日常习惯通常使用一般现在时，过去已经发生的动作使用一般过去时。";
+      }
+
+      document.getElementById("resultMessage").textContent = message;
+
+      resultArea.classList.add("show");
+      restartArea.classList.remove("hidden");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "已完成提交";
+
+      // 全对时不显示错题重练按钮
+      if (wrongQuestions.length > 0) {
+        wrongBtn.classList.remove("hidden");
+      } else {
+        wrongBtn.classList.add("hidden");
+      }
+
+      resultArea.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+      // 保存本轮错题，供错题重练使用
+      window.wrongQuestionIndices = wrongQuestions;
+    }
+
+    function getOptionText(group, index) {
+      return group.querySelectorAll(".option")[index]
+        .querySelectorAll("span")[1].textContent;
+    }
+
+    // 重置指定题目
+    function resetQuestions(indices) {
+      answers = Array(questions.length).fill(null);
+      currentQuestions = [...indices];
+      submitted = false;
+      round++;
+
+      // 清除全部旧题目的选中状态、颜色和解析
+      for (let i = 0; i < questions.length; i++) {
+        const group = document.querySelector(
+          `.options[data-question="${i}"]`
+        );
+
+        group.querySelectorAll(".option").forEach(button => {
+          button.disabled = false;
+          button.classList.remove(
+            "selected", "correct", "wrong"
+          );
+        });
+
+        const feedback = document.getElementById("feedback" + i);
+        feedback.className = "feedback";
+        feedback.innerHTML = "";
+      }
+
+      // 只显示本轮需要练习的题目
+      for (let i = 0; i < questions.length; i++) {
+        const card = document.getElementById("q" + (i + 1));
+
+        if (currentQuestions.includes(i)) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      }
+
+      // 恢复提交按钮
+      submitBtn.disabled = false;
+      submitBtn.textContent = "提交答案";
+
+      resultArea.classList.remove("show");
+      restartArea.classList.add("hidden");
+      wrongBtn.classList.add("hidden");
+      notice.classList.remove("show");
+
+      updateProgress();
+
+      quizArea.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    // 只练错题：仅保留上一轮错误的题目
+    wrongBtn.addEventListener("click", () => {
+      const wrongQuestions = window.wrongQuestionIndices || [];
+
+      if (wrongQuestions.length > 0) {
+        resetQuestions(wrongQuestions);
+      }
+    });
+
+    // 全部重做：恢复全部五道题
+    allBtn.addEventListener("click", () => {
+      resetQuestions([0, 1, 2, 3, 4]);
+    });
+
+    // 初始化
+    updateProgress();
+  </script>
+</body>
+</html>
